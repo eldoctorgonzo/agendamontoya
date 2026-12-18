@@ -1,0 +1,196 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import Sidebar from "../components/nav/Sidebar.astro";
+import type { CapituloItem } from "../lib/capitulos";
+
+interface Props {
+	titulo: string;
+	descripcion?: string;
+	capitulos: CapituloItem[];
+	slugActual?: string;
+}
+
+const {
+	titulo,
+	descripcion = "Agenda Institucional 2027 · Instituto Superior Antonio Ruiz de Montoya",
+	capitulos,
+	slugActual,
+} = Astro.props;
+
+const tituloPagina =
+	titulo === "Agenda Montoya 2027"
+		? titulo
+		: `${titulo} · Agenda Montoya 2027`;
+---
+
+<!doctype html>
+<html lang="es-AR">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={descripcion} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Crimson+Pro:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{tituloPagina}</title>
+	</head>
+	<body>
+		<a href="#contenido-principal" class="saltar-contenido">
+			Saltar al contenido
+		</a>
+
+		<header class="barra-movil">
+			<button
+				type="button"
+				class="boton-menu"
+				data-sidebar-toggle
+				aria-controls="menu-lateral"
+				aria-expanded="false"
+				aria-label="Abrir índice de capítulos"
+			>
+				<span aria-hidden="true">☰</span>
+				<span>Índice</span>
+			</button>
+			<a href="/" class="barra-movil-titulo">
+				Agenda Montoya 2027
+			</a>
+		</header>
+
+		<div class="sidebar-telon" data-sidebar-close aria-hidden="true"></div>
+
+		<div class="estructura-agenda">
+			<Sidebar capitulos={capitulos} slugActual={slugActual} />
+
+			<main id="contenido-principal" class="area-lectura">
+				<div class="contenedor-lectura">
+					<slot />
+				</div>
+			</main>
+		</div>
+
+		<script>
+			const toggleBtn = document.querySelector<HTMLButtonElement>(
+				"[data-sidebar-toggle]",
+			);
+			const closeTriggers = document.querySelectorAll<HTMLElement>(
+				"[data-sidebar-close]",
+			);
+
+			function establecerSidebar(abierto: boolean) {
+				document.body.classList.toggle("sidebar-abierto", abierto);
+				toggleBtn?.setAttribute("aria-expanded", String(abierto));
+			}
+
+			toggleBtn?.addEventListener("click", () => {
+				const abierto =
+					document.body.classList.contains("sidebar-abierto");
+				establecerSidebar(!abierto);
+			});
+
+			closeTriggers.forEach((el) => {
+				el.addEventListener("click", () => establecerSidebar(false));
+			});
+
+			window.addEventListener("keydown", (event) => {
+				if (
+					event.key === "Escape" &&
+					document.body.classList.contains("sidebar-abierto")
+				) {
+					establecerSidebar(false);
+					toggleBtn?.focus();
+				}
+			});
+		</script>
+	</body>
+</html>
+
+<style>
+	.barra-movil {
+		display: none;
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		height: var(--alto-barra-movil);
+		padding: 0 1rem;
+		background-color: var(--color-superficie);
+		border-bottom: 1px solid var(--color-borde);
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.boton-menu {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.4rem 0.75rem;
+		background-color: var(--color-superficie-suave);
+		border: 1px solid var(--color-borde);
+		border-radius: var(--radio-sm);
+		color: var(--color-primario);
+		font-family: var(--fuente-primaria);
+		font-size: var(--texto-sm);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.barra-movil-titulo {
+		font-family: var(--fuente-terciaria);
+		font-weight: 700;
+		color: var(--color-primario);
+		text-decoration: none;
+		font-size: 1.05rem;
+	}
+
+	.sidebar-telon {
+		display: none;
+	}
+
+	.estructura-agenda {
+		display: grid;
+		grid-template-columns: var(--ancho-sidebar) minmax(0, 1fr);
+		min-height: 100dvh;
+	}
+
+	.area-lectura {
+		min-width: 0;
+		padding: 3rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+	}
+
+	.contenedor-lectura {
+		width: 100%;
+		max-width: var(--ancho-lectura);
+		margin: 0 auto;
+	}
+
+	@media (max-width: 900px) {
+		.barra-movil {
+			display: flex;
+		}
+
+		.estructura-agenda {
+			display: block;
+		}
+
+		.area-lectura {
+			padding-top: 2rem;
+		}
+
+		.sidebar-telon {
+			position: fixed;
+			inset: 0;
+			z-index: 50;
+			background-color: rgba(15, 23, 42, 0.45);
+		}
+
+		:global(body.sidebar-abierto) .sidebar-telon {
+			display: block;
+		}
+	}
+</style>

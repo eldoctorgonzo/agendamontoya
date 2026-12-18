@@ -1,0 +1,240 @@
+---
+import type { CapituloItem } from "../../lib/capitulos";
+
+interface Props {
+	capitulos: CapituloItem[];
+	slugActual?: string;
+}
+
+const { capitulos, slugActual } = Astro.props;
+const enPortada = !slugActual;
+---
+
+<aside id="menu-lateral" class="sidebar" aria-label="Índice de la agenda">
+	<div class="sidebar-cabecera">
+		<a
+			href="/"
+			class="sidebar-marca"
+			aria-current={enPortada ? "page" : undefined}
+		>
+			<span class="sidebar-institucion">Instituto Montoya</span>
+			<span class="sidebar-titulo">Agenda 2020-2027</span>
+		</a>
+		<button
+			type="button"
+			class="sidebar-cerrar"
+			data-sidebar-close
+			aria-label="Cerrar índice"
+		>
+			✕
+		</button>
+	</div>
+
+	<nav class="sidebar-nav" aria-label="Capítulos">
+		<p class="sidebar-seccion">Capítulos</p>
+		<ol class="sidebar-lista">
+			{capitulos.map((cap) => {
+				const activo = cap.slug === slugActual;
+				const esBorrador = cap.entry.data.estado === "borrador";
+				return (
+					<li class="sidebar-item">
+						<a
+							href={cap.href}
+							class:list={[
+								"sidebar-enlace",
+								{ "es-activo": activo },
+							]}
+							aria-current={activo ? "page" : undefined}
+						>
+							<span class="sidebar-numero">
+								{cap.ordenFormateado}
+							</span>
+							<span class="sidebar-texto">
+								<span>{cap.tituloMenu}</span>
+								{esBorrador && (
+									<span
+										class="sidebar-borrador"
+										title="Capítulo en borrador"
+									>
+										Borrador
+									</span>
+								)}
+							</span>
+						</a>
+					</li>
+				);
+			})}
+		</ol>
+	</nav>
+</aside>
+
+<style>
+	.sidebar {
+		display: flex;
+		flex-direction: column;
+		width: var(--ancho-sidebar);
+		height: 100dvh;
+		position: sticky;
+		top: 0;
+		background-color: var(--color-superficie);
+		border-right: 1px solid var(--color-borde);
+		overflow-y: auto;
+	}
+
+	.sidebar-cabecera {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 1.5rem 1.25rem 1.25rem;
+		border-bottom: 1px solid var(--color-borde);
+	}
+
+	.sidebar-marca {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.sidebar-institucion {
+		font-family: var(--fuente-secundaria);
+		font-size: var(--texto-xs);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-acento);
+	}
+
+	.sidebar-titulo {
+		font-family: var(--fuente-terciaria);
+		font-size: 1.35rem;
+		font-weight: 700;
+		color: var(--color-primario);
+		line-height: 1.2;
+	}
+
+	.sidebar-cerrar {
+		display: none;
+		appearance: none;
+		background: transparent;
+		border: 1px solid var(--color-borde);
+		border-radius: var(--radio-sm);
+		width: 2rem;
+		height: 2rem;
+		color: var(--color-texto-secundario);
+		cursor: pointer;
+		font-size: 0.9rem;
+		line-height: 1;
+	}
+
+	.sidebar-cerrar:hover {
+		background-color: var(--color-superficie-suave);
+		color: var(--color-texto);
+	}
+
+	.sidebar-nav {
+		padding: 1rem 0.75rem 2rem;
+		flex: 1;
+	}
+
+	.sidebar-seccion {
+		margin: 0 0 0.5rem;
+		padding: 0 0.65rem;
+		font-family: var(--fuente-secundaria);
+		font-size: var(--texto-xs);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-texto-suave);
+	}
+
+	.sidebar-lista {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.sidebar-enlace {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.65rem;
+		padding: 0.55rem 0.65rem;
+		border-radius: var(--radio-md);
+		text-decoration: none;
+		color: var(--color-texto-secundario);
+		font-size: var(--texto-sm);
+		line-height: 1.4;
+		transition:
+			background-color var(--transicion-rapida),
+			color var(--transicion-rapida);
+	}
+
+	.sidebar-enlace:hover {
+		background-color: var(--color-superficie-suave);
+		color: var(--color-texto);
+	}
+
+	.sidebar-enlace.es-activo {
+		background-color: var(--color-primario-suave);
+		color: var(--color-primario);
+		font-weight: 600;
+	}
+
+	.sidebar-numero {
+		flex-shrink: 0;
+		font-variant-numeric: tabular-nums;
+		font-size: var(--texto-xs);
+		font-weight: 700;
+		color: var(--color-texto-suave);
+		padding-top: 0.15rem;
+		min-width: 1.4rem;
+	}
+
+	.sidebar-enlace.es-activo .sidebar-numero {
+		color: var(--color-primario);
+	}
+
+	.sidebar-texto {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	.sidebar-borrador {
+		align-self: flex-start;
+		font-size: 0.68rem;
+		font-weight: 600;
+		padding: 0.05rem 0.4rem;
+		border-radius: 999px;
+		background-color: var(--color-borrador-fondo);
+		color: var(--color-borrador-texto);
+	}
+
+	@media (max-width: 900px) {
+		.sidebar {
+			position: fixed;
+			left: 0;
+			top: 0;
+			z-index: 60;
+			max-width: min(85vw, 320px);
+			transform: translateX(-100%);
+			transition: transform 200ms ease;
+			box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+		}
+
+		:global(body.sidebar-abierto) .sidebar {
+			transform: translateX(0);
+		}
+
+		.sidebar-cerrar {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+		}
+	}
+</style>

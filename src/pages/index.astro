@@ -1,16 +1,83 @@
 ---
+import AgendaLayout from "../layouts/AgendaLayout.astro";
+import { obtenerCapitulosOrdenados } from "../lib/capitulos";
+
+const capitulos = await obtenerCapitulosOrdenados();
+const primerCapitulo = capitulos[0];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Agenda Montoya 2027</title>
-	</head>
-	<body>
-		<h1>Agenda Montoya 2027</h1>
-	</body>
-</html>
+<AgendaLayout titulo="Agenda Montoya 2027" capitulos={capitulos}>
+	<section class="portada">
+		<p class="portada-institucion">
+			Instituto Superior Antonio Ruiz de Montoya
+		</p>
+		<h1 class="portada-titulo">Agenda 2020-2027</h1>
+		<p class="portada-descripcion">
+			Recorrido editorial por la historia, las autoridades, la identidad y
+			la propuesta educativa del ISARM.
+		</p>
+
+		{primerCapitulo && (
+			<div class="portada-acciones">
+				<a href={primerCapitulo.href} class="boton-primario">
+					Comenzar lectura →
+				</a>
+			</div>
+		)}
+	</section>
+</AgendaLayout>
+
+<style>
+	.portada {
+		padding: 1.5rem 0 2.5rem;
+	}
+
+	.portada-institucion {
+		margin: 0 0 0.65rem;
+		font-family: var(--fuente-secundaria);
+		font-size: var(--texto-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--color-acento);
+	}
+
+	.portada-titulo {
+		margin: 0;
+		font-family: var(--fuente-terciaria);
+		font-size: clamp(2.25rem, 5vw, 3.25rem);
+		line-height: 1.12;
+		color: var(--color-primario);
+	}
+
+	.portada-descripcion {
+		margin: 1rem 0 0;
+		font-family: var(--fuente-secundaria);
+		font-size: var(--texto-lg);
+		color: var(--color-texto-secundario);
+		max-width: 56ch;
+	}
+
+	.portada-acciones {
+		margin-top: 1.75rem;
+	}
+
+	.boton-primario {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.75rem 1.4rem;
+		background-color: var(--color-primario);
+		color: #ffffff;
+		border-radius: var(--radio-md);
+		text-decoration: none;
+		font-weight: 600;
+		font-size: var(--texto-sm);
+		transition: background-color var(--transicion-rapida);
+	}
+
+	.boton-primario:hover {
+		background-color: var(--color-primario-hover);
+		color: #ffffff;
+	}
+</style>

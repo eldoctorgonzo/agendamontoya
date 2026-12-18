@@ -1,0 +1,124 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import AgendaLayout from '../../layouts/AgendaLayout.astro';
+import NavegacionLineal from '../../components/nav/NavegacionLineal.astro';
+import {
+	obtenerCapitulosOrdenados,
+	obtenerNavegacionCapitulo,
+	type CapituloItem,
+} from '../../lib/capitulos';
+
+export async function getStaticPaths() {
+	const capitulos = await obtenerCapitulosOrdenados();
+
+	return capitulos.map((capitulo) => ({
+		params: { slug: capitulo.slug },
+		props: { capitulo, capitulos },
+	}));
+}
+
+interface Props {
+	capitulo: CapituloItem;
+	capitulos: CapituloItem[];
+}
+
+const { capitulo, capitulos } = Astro.props;
+const { anterior, siguiente } = obtenerNavegacionCapitulo(capitulos, capitulo.slug);
+const { Content } = await render(capitulo.entry);
+const { titulo, subtitulo, autor, estado, imagenPortada, imagenPortadaAlt } = capitulo.entry.data;
+---
+
+<AgendaLayout
+	titulo={titulo}
+	descripcion={subtitulo || titulo}
+	capitulos={capitulos}
+	slugActual={capitulo.slug}
+>
+	<article class="capitulo">
+		<header class="capitulo-encabezado">
+			<div class="capitulo-meta">
+				<span class="capitulo-numero">Capítulo {capitulo.ordenFormateado}</span>
+				{estado === 'borrador' && <span class="insignia-borrador">Borrador</span>}
+			</div>
+
+			<h1 class="capitulo-titulo">{titulo}</h1>
+
+			{subtitulo && <p class="capitulo-subtitulo">{subtitulo}</p>}
+			{autor && <p class="capitulo-autor">Por {autor}</p>}
+
+			{
+				imagenPortada && (
+					<figure class="capitulo-portada">
+						<Image src={imagenPortada} alt={imagenPortadaAlt ?? titulo} />
+					</figure>
+				)
+			}
+		</header>
+
+		<div class="contenido-editorial">
+			<Content />
+		</div>
+
+		<NavegacionLineal anterior={anterior} siguiente={siguiente} />
+	</article>
+</AgendaLayout>
+
+<style>
+	.capitulo-encabezado {
+		margin-bottom: 2.5rem;
+		padding-bottom: 1.75rem;
+		border-bottom: 1px solid var(--color-borde);
+	}
+
+	.capitulo-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.capitulo-numero {
+		font-family: var(--fuente-secundaria);
+		font-size: var(--texto-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--color-acento);
+	}
+
+	.capitulo-titulo {
+		margin: 0;
+		font-family: var(--fuente-terciaria);
+		font-size: var(--texto-3xl);
+		line-height: 1.18;
+		color: var(--color-primario);
+		text-wrap: balance;
+	}
+
+	.capitulo-subtitulo {
+		margin: 0.85rem 0 0;
+		font-family: var(--fuente-secundaria);
+		font-size: var(--texto-lg);
+		line-height: 1.45;
+		color: var(--color-texto-secundario);
+	}
+
+	.capitulo-autor {
+		margin: 0.9rem 0 0;
+		font-size: var(--texto-sm);
+		color: var(--color-texto-suave);
+	}
+
+	.capitulo-portada {
+		margin: 1.75rem 0 0;
+		border-radius: var(--radio-lg);
+		overflow: hidden;
+		border: 1px solid var(--color-borde);
+	}
+
+	.capitulo-portada img {
+		width: 100%;
+		height: auto;
+	}
+</style>

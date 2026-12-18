@@ -1,0 +1,121 @@
+---
+import type { CapituloItem } from '../../lib/capitulos';
+
+interface Props {
+	anterior: CapituloItem | null;
+	siguiente: CapituloItem | null;
+}
+
+const { anterior, siguiente } = Astro.props;
+---
+
+<nav class="nav-lineal" aria-label="Navegación entre capítulos">
+	{
+		anterior ? (
+			<a href={anterior.href} class="nav-tarjeta nav-anterior" rel="prev">
+				<span class="nav-etiqueta">← Capítulo anterior</span>
+				<span class="nav-titulo">
+					<span class="nav-num">{anterior.ordenFormateado}</span>
+					{anterior.tituloMenu}
+				</span>
+			</a>
+		) : (
+			<a href="/" class="nav-tarjeta nav-anterior" rel="prev">
+				<span class="nav-etiqueta">← Inicio</span>
+				<span class="nav-titulo">Volver a la portada</span>
+			</a>
+		)
+	}
+
+	{
+		siguiente ? (
+			<a href={siguiente.href} class="nav-tarjeta nav-siguiente" rel="next">
+				<span class="nav-etiqueta">Capítulo siguiente →</span>
+				<span class="nav-titulo">
+					<span class="nav-num">{siguiente.ordenFormateado}</span>
+					{siguiente.tituloMenu}
+				</span>
+			</a>
+		) : (
+			<a href="/" class="nav-tarjeta nav-siguiente" rel="home">
+				<span class="nav-etiqueta">Fin de la agenda →</span>
+				<span class="nav-titulo">Volver a la portada</span>
+			</a>
+		)
+	}
+</nav>
+
+<style>
+	.nav-lineal {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 3.5rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--color-borde);
+	}
+
+	.nav-tarjeta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 1rem 1.25rem;
+		background-color: var(--color-superficie);
+		border: 1px solid var(--color-borde);
+		border-radius: var(--radio-md);
+		text-decoration: none;
+		color: inherit;
+		transition:
+			border-color var(--transicion-rapida),
+			background-color var(--transicion-rapida),
+			transform var(--transicion-rapida);
+	}
+
+	.nav-tarjeta:hover {
+		border-color: var(--color-primario);
+		background-color: var(--color-primario-suave);
+		transform: translateY(-1px);
+	}
+
+	.nav-siguiente {
+		text-align: right;
+		align-items: flex-end;
+	}
+
+	.nav-etiqueta {
+		font-family: var(--fuente-secundaria);
+		font-size: var(--texto-xs);
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--color-texto-suave);
+	}
+
+	.nav-titulo {
+		font-family: var(--fuente-terciaria);
+		font-size: 1rem;
+		font-weight: 700;
+		color: var(--color-primario);
+		line-height: 1.35;
+	}
+
+	.nav-num {
+		font-family: var(--fuente-primaria);
+		font-size: var(--texto-xs);
+		font-weight: 700;
+		color: var(--color-acento);
+		margin-right: 0.4rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (max-width: 640px) {
+		.nav-lineal {
+			grid-template-columns: 1fr;
+		}
+
+		.nav-siguiente {
+			text-align: left;
+			align-items: flex-start;
+		}
+	}
+</style>

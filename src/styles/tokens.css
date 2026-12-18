@@ -1,0 +1,80 @@
+:root {
+	/* ==========================================================================
+	   1. PALETA CROMÁTICA INSTITUCIONAL
+	   ========================================================================== */
+
+	/* Paleta Principal */
+	--color-azul: #035a7c;
+	--color-celeste: #18a9e0;
+	--color-cyan: #18d8fd;
+	--color-brick: #8b1e01;
+	--color-pardo: #bf3510;
+	--color-nar: #d86416;
+
+	/* Paleta de Secundarios (tonos asociados: más oscuros y más claros) */
+	--color-marino: #063a54;
+	--color-agua: #aae1f2;
+	--color-nube: #d0ecef;
+	--color-nar-light: #e2a47b;
+	--color-nar-ultralight: #f8e2d3;
+	--color-amar: #ffb343;
+
+	/* ==========================================================================
+	   2. TOKENS SEMÁNTICOS (uso en interfaz y componentes)
+	   ========================================================================== */
+
+	/* Superficies y bordes neutros */
+	--color-fondo: #faf9f6;
+	--color-superficie: #ffffff;
+	--color-superficie-suave: #f3f1ec;
+	--color-borde: #e4e0d8;
+	--color-borde-fuerte: #cfc9bd;
+
+	/* Textos neutros */
+	--color-texto: #1e242b;
+	--color-texto-secundario: #525d69;
+	--color-texto-suave: #74808d;
+
+	/* Roles institucionales principales */
+	--color-primario: var(--color-azul);
+	--color-primario-hover: var(--color-marino);
+	--color-primario-suave: var(--color-nube);
+	--color-primario-borde: var(--color-agua);
+
+	/* Roles de acento y destacados cálidos */
+	--color-acento: var(--color-pardo);
+	--color-acento-oscuro: var(--color-brick);
+	--color-acento-vivo: var(--color-nar);
+	--color-acento-suave: var(--color-nar-ultralight);
+	--color-acento-borde: var(--color-nar-light);
+
+	/* Estados */
+	--color-borrador-fondo: var(--color-nar-ultralight);
+	--color-borrador-texto: var(--color-brick);
+	--color-destacado: var(--color-amar);
+
+
+	/* Tipografía */
+	--fuente-primaria: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	--fuente-secundaria: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	--fuente-terciaria: 'Crimson Pro', 'Georgia', 'Cambria', 'Times New Roman', serif;
+
+	/* Escala tipográfica */
+	--texto-xs: 0.75rem;
+	--texto-sm: 0.875rem;
+	--texto-base: 1.0625rem;
+	--texto-lg: 1.25rem;
+	--texto-xl: 1.5rem;
+	--texto-2xl: 2rem;
+	--texto-3xl: clamp(2rem, 4vw, 2.75rem);
+
+	/* Dimensiones y espaciado */
+	--ancho-sidebar: 300px;
+	--ancho-lectura: 72ch;
+	--alto-barra-movil: 56px;
+	--radio-sm: 4px;
+	--radio-md: 8px;
+	--radio-lg: 12px;
+
+	--transicion-rapida: 150ms ease;
+}
